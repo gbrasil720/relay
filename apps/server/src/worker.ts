@@ -30,6 +30,10 @@ export default {
       });
     }
 
+    // The landing is a static page outside the SPA (apps/web/lp/index.html).
+    if (url.pathname === "/") {
+      return env.ASSETS.fetch(new URL("/lp/", url), { headers: request.headers });
+    }
     return env.ASSETS.fetch(request);
   },
 };
