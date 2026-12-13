@@ -21,6 +21,7 @@
     "CORS_ORIGIN": "https://userelay.site",
     "CLIENT_IP_HEADER": "cf-connecting-ip",
     "EMAIL_FROM": "Relay <ola@userelay.site>",
+    "INVITE_SIGNUP_URL": "https://userelay.site/convite",
     "SES_EVENTS_TOPIC_ARN": "arn:aws:sns:us-east-1:331641053286:relay-ses-events"
   },
   "observability": { "enabled": true }
