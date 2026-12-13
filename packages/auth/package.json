@@ -19,6 +19,8 @@
     "zod": "catalog:",
     "@relay/env": "workspace:*",
     "@relay/db": "workspace:*",
-    "better-auth": "catalog:"
+    "better-auth": "catalog:",
+    "@relay/email": "workspace:*",
+    "drizzle-orm": "^0.45.2"
   }
 }
