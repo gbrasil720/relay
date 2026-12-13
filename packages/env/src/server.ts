@@ -46,6 +46,10 @@ export const env = createEnv({
     // Only notifications from this topic are accepted at /webhooks/ses.
     SES_EVENTS_TOPIC_ARN: z.string().min(1).optional(),
     EMAIL_FROM: z.string().min(1).default("Relay <ola@userelay.site>"),
+    // The GitHub App's client id and secret, for "Continuar com GitHub".
+    // Unset, only the email link signs in.
+    GITHUB_CLIENT_ID: z.string().min(1).optional(),
+    GITHUB_CLIENT_SECRET: z.string().min(1).optional(),
     // Where invite links lead. Unset, invites are refused: signup is not open yet.
     INVITE_SIGNUP_URL: z.url().optional(),
   },
