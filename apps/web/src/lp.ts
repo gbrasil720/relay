@@ -1,5 +1,5 @@
-// Entry for the static landing (lp/index.html): analytics only.
-// The page's own scripts stay plain files in public/lp. Reads the key
+// Entry for the static pages in lp/: analytics only.
+// The pages' own scripts stay plain files in public/lp. Reads the key
 // directly instead of @relay/env so the page doesn't ship zod.
 import { HimetricaClient } from "@himetrica/tracker-js";
 

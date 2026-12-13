@@ -25,14 +25,6 @@
   --ease-rl-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-/* The design has no border-box reset: every max-width there is content width. */
-@layer base {
-  .rl-landing,
-  .rl-landing *:not(input, button, canvas) {
-    box-sizing: content-box;
-  }
-}
-
 /* Also used by admin.css. */
 @keyframes rl-fade {
   from {
@@ -53,10 +45,4 @@
 
 .rl-pixelated {
   image-rendering: pixelated;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.rl-landing) {
-    scroll-behavior: smooth;
-  }
 }

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PrivacyPage } from "@/components/landing/privacy-page";
 
+// "/privacidade" is a static page (lp/privacidade.html), served outside the SPA.
+// A client-side navigation here reloads so the worker can serve it.
 export const Route = createFileRoute("/privacidade")({
-  component: PrivacyPage,
-  head: () => ({
-    meta: [{ title: "Política de privacidade — Relay" }],
-  }),
+  beforeLoad: () => {
+    window.location.replace("/privacidade");
+  },
 });
