@@ -4,6 +4,11 @@ import { appRouter } from "@relay/api/routers/index";
 import { auth } from "@relay/auth";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 
+const STATIC_PAGES = {
+  "/": "/lp/",
+  "/privacidade": "/lp/privacidade",
+};
+
 type Env = { ASSETS: { fetch: typeof fetch } };
 type WorkerContext = { waitUntil: (task: Promise<unknown>) => void };
 
@@ -30,9 +35,10 @@ export default {
       });
     }
 
-    // The landing is a static page outside the SPA (apps/web/lp/index.html).
-    if (url.pathname === "/") {
-      return env.ASSETS.fetch(new URL("/lp/", url), { headers: request.headers });
+    // Static pages outside the SPA (apps/web/lp).
+    const page = STATIC_PAGES[url.pathname as keyof typeof STATIC_PAGES];
+    if (page) {
+      return env.ASSETS.fetch(new URL(page, url), { headers: request.headers });
     }
     return env.ASSETS.fetch(request);
   },

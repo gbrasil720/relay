@@ -3,6 +3,11 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+const STATIC_PAGES = {
+  "/": "/lp/index",
+  "/privacidade": "/lp/privacidade",
+};
+
 export default defineConfig({
   server: {
     port: 3001,
@@ -10,7 +15,11 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      input: { main: "index.html", lp: "lp/index.html" },
+      input: {
+        main: "index.html",
+        lp: "lp/index.html",
+        privacidade: "lp/privacidade.html",
+      },
     },
   },
   resolve: {
@@ -18,13 +27,13 @@ export default defineConfig({
   },
   plugins: [
     {
-      // Mirrors the worker: "/" is the static landing in lp/index.html.
+      // Mirrors the worker: the static pages in lp/ are served outside the SPA.
       name: "landing",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
-          if (req.url === "/" || req.url?.startsWith("/?")) {
-            req.url = req.url.replace("/", "/lp/index.html");
-          }
+          const [path, query = ""] = (req.url ?? "").split("?");
+          const page = STATIC_PAGES[path as keyof typeof STATIC_PAGES];
+          if (page) req.url = `${page}.html${query && `?${query}`}`;
           next();
         });
       },
