@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LandingPage } from "@/components/landing/landing-page";
 
+// "/" is the static landing (lp/index.html), served outside the SPA.
+// A client-side navigation here reloads so the worker can serve it.
 export const Route = createFileRoute("/")({
-  component: LandingPage,
+  beforeLoad: () => {
+    window.location.replace("/");
+  },
 });
