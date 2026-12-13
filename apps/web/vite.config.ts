@@ -6,12 +6,16 @@ import { defineConfig } from "vite";
 const STATIC_PAGES = {
   "/": "/lp/index",
   "/privacidade": "/lp/privacidade",
+  "/entrar": "/lp/acesso",
+  "/criar-conta": "/lp/acesso",
+  "/link-enviado": "/lp/acesso",
+  "/convite": "/lp/acesso",
 };
 
 export default defineConfig({
   server: {
     port: 3001,
-    proxy: { "/trpc": "http://localhost:3000" },
+    proxy: { "/trpc": "http://localhost:3000", "/api": "http://localhost:3000" },
   },
   build: {
     rollupOptions: {
@@ -19,6 +23,7 @@ export default defineConfig({
         main: "index.html",
         lp: "lp/index.html",
         privacidade: "lp/privacidade.html",
+        acesso: "lp/acesso.html",
       },
     },
   },

@@ -7,6 +7,10 @@ import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 const STATIC_PAGES = {
   "/": "/lp/",
   "/privacidade": "/lp/privacidade",
+  "/entrar": "/lp/acesso",
+  "/criar-conta": "/lp/acesso",
+  "/link-enviado": "/lp/acesso",
+  "/convite": "/lp/acesso",
 };
 
 type Env = { ASSETS: { fetch: typeof fetch } };
