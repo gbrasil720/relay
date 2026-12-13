@@ -252,7 +252,7 @@ export function AdminUso() {
                   Envio
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', ui-monospace, monospace", fontSize: "12.5px", color: "#EEEFF2" }}>
-                  MillionSend · —
+                  Amazon SES · —
                 </span>
                 <span>
                   Leituras GitHub
