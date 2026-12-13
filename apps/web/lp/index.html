@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay — Do commit ao e-mail.</title><meta name=description content="Conecte o GitHub. A Relay transforma commits em e-mails de novidades com a voz da sua marca. Você revisa antes do envio."><meta name=theme-color content="#080809"><meta name=color-scheme content=dark><link rel=canonical href="https://userelay.site/"><meta property=og:type content=website><meta property=og:site_name content=Relay><meta property=og:locale content=pt_BR><meta property=og:url content="https://userelay.site/"><meta property=og:title content="Relay — Do commit ao e-mail."><meta property=og:description content="Conecte o GitHub. A Relay transforma commits em e-mails de novidades com a voz da sua marca. Você revisa antes do envio."><meta property=og:image content="https://userelay.site/og.png"><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta name=twitter:card content=summary_large_image><link rel=icon href="/favicon.ico" sizes=48x48><link rel=icon href="/favicon.svg"><link rel=stylesheet href="/lp/style.css"><link rel=stylesheet href="/lp/motion.css"><link rel=stylesheet href="/lp/edition.css"><link rel=stylesheet href="/lp/finish.css"><link rel=stylesheet href="/lp/studio.css"><link rel=stylesheet href="/lp/signal.css"><link rel=stylesheet href="/lp/transitions.css">
+<main><header><a class=logo href="#"><img alt="" src="/favicon.svg">Relay</a><nav><a href="#fluxo">Como funciona</a><a href="#produto">Editor</a><a href="#marca">E-mail</a><a href="#ritmo">Envios</a><a href="#mcp">MCP <small class=soon>Em breve</small></a><a href="#faq">FAQ</a></nav><a class=outline href="#acesso">Acesso antecipado ↗</a></header>
+<canvas id="orbit" aria-hidden="true"></canvas>
+<div class=intro>
+<h1>Você lança.<br>A Relay conta.</h1>
+<p>Conecte seu GitHub. A Relay transforma commits em e‑mails de novidades com a voz da sua marca. Você revisa antes do envio.</p>
+<form class="join" id="acesso" data-source="hero" method="post" action="/join"><div><input type="email" autocomplete="email" placeholder="Seu e-mail de trabalho" aria-label="Seu e-mail de trabalho" name=email maxlength="254" required><button>Entrar na lista →</button></div><output aria-live="polite"></output></form></div><div class=space><button id=translateBtn aria-pressed="true" aria-label="Alternar entre commit e e-mail"><img src="/favicon.svg" alt=""></button>
+<button id=example><span id=exampleText>Agora você pode exportar PDFs com capa.</span> ⇄</button></div>
+<button id=motion aria-label="Pausar fundo animado">⏸</button></main>
+<div class=integrations id=ferramentas><h2>Onde você já trabalha.</h2><div class=dock aria-label="Ferramentas da Relay"><button><img alt="" src="/lp/github.svg">GitHub</button><button><img alt="" src="/lp/git.svg">Git</button><button><img alt="" src="/lp/cursor.svg">Cursor</button><button><img alt="" src="/lp/claude.svg">Claude</button><button><img alt="" src="/lp/modelcontextprotocol.svg">MCP</button><button><img alt="" src="/lp/gnubash.svg">CLI</button></div>
+<a href="#mcp" class=keySoon>Cursor e Claude via MCP · Em breve</a><div class=explain><span id=toolInfo></span><button id=cycle aria-label="Pausar destaques">❚❚</button></div></div><section id=fluxo><h2>5 commits. <span>3 novidades.</span></h2><p>A Relay lê o histórico do GitHub e separa o que muda para quem usa o produto. Selecione um commit e acompanhe o caminho dele.</p>
+<div class=router><svg id=traces aria-hidden=true></svg>
+<div class=inputs><div class=legendRow><img src="/lp/github.svg" alt="">tinta-app / main</div><div id=branches></div></div>
+<div class=chip><img src="/favicon.svg" alt="Relay"></div>
+<div class=outputs><div class=legendRow>Novidades da Tinta <span>#14</span></div><div id=cards></div><div id=archive>Uso interno <span>2 commits</span></div></div>
+</div><div class=transport><button id=pause aria-label="Pausar animação">❚❚</button><div id=reason></div></div>
+</section>
+<div class=lead><h2>A última palavra é sua.</h2><p>Ligue ou desligue cada mudança. O rascunho acompanha suas escolhas e você pode editar cada frase.</p></div><div class=desk><div id=produto>
+<div class=bar><div class=engraved>Relay <span>Studio</span></div><div class=crumb><img src="/favicon.svg" alt=""> Tinta <span>/</span> Edições <span>/</span> <strong>#14</strong></div><button id=commands aria-label="Abrir comandos">⌘ K</button></div>
+<div class=editor><aside><div class=row><b>Commits</b><code>main</code></div><div class=repo><svg width=16 height=16 viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8Q18 16 18 9"/></svg>tinta-app / tinta</div><div id=list></div><div class=meters aria-hidden=true></div><div id=count></div></aside>
+<div class=paper><div class=row><div class=status>Rascunho</div><select id=tone aria-label="Tom de voz"><option>Tom direto</option><option>Tom casual</option></select></div>
+<div class=fromLine>De &nbsp; <strong>Ana da Tinta</strong> &nbsp; · &nbsp; novidades@tinta.app</div><article contenteditable="true" aria-label="Editar e-mail"></article>
+<div class="row bottom"><button id=preview>Prévia ↗</button><button class=primary id=approve>Aprovar e agendar →</button></div></div></div></div>
+</div><div class=hint>Edição de exemplo da Tinta · Nenhum e-mail será enviado</div>
+<section id=marca><div class=mailstage><div class=stack><div class=letter><div class=sender><i>T</i><div>Ana da Tinta<br><span>novidades@tinta.app</span></div></div><div class=cover><canvas id=poster width=540 height=210 aria-hidden=true></canvas><b>Tinta.</b></div>
+<div class=copySlot><div id=mailCopy aria-live=polite aria-atomic=true><h3 id=subject></h3><p id=bodyText></p></div></div><strong class=signature>Ana, da Tinta</strong></div></div></div>
+<div><h2>Quem assina é você.</h2><p>O leitor reconhece o nome de quem enviou, o domínio e até o jeito de escrever. A Relay fica nos bastidores.</p><div class=paint><b>Cor da marca</b><div id=colors><button aria-label="Coral" style="--chip:#ff6047"></button><button aria-label="Violeta" style="--chip:#9974ff"></button><button aria-label="Azul" style="--chip:#539fff"></button><button aria-label="Verde" style="--chip:#37c698"></button></div></div><b class=toneLabel>Tom de voz</b><div class=switcher id=voices><button>Direto</button><button>Casual</button><button>Formal</button></div></div></section>
+<section id=ritmo><div class=frequency><div><h2>Menos e-mails. <br>Mais novidades.</h2><p>Nem todo push precisa virar um e-mail. Escolha quantas novidades justificam um envio. A Relay guarda as outras para a próxima edição.</p></div>
+<div class=control><label for=minimum>Mínimo por edição</label><div><button id=minus aria-label="Diminuir mínimo">−</button><strong id=number>3</strong><button id=plus aria-label="Aumentar mínimo">+</button></div><input type=range min=1 max=6 value=3 id=minimum></div></div>
+<div class=machine><div class=machineTop><span>Tinta / Simulação</span><span>6 semanas</span></div>
+<div class=timeline id=weeks></div><div class=report><div id=report aria-live=polite></div></div></div></section>
+<section id=mcp>
+<div class=agentLead><strong class=planned>MCP em desenvolvimento</strong>
+<h2>Da conversa<br>ao rascunho.</h2>
+<p>A ideia é preparar sua edição sem sair do Cursor, Claude ou Codex. Escolha um pedido para testar a prévia.</p>
+<div id=requests>
+<button>Resuma os últimos commits.</button>
+<button>Deixe a novidade do PDF mais clara.</button>
+<button>Agende para sexta às 10h.</button>
+</div></div>
+<div class="unit crt"><div class=monitor>
+<div class=bezel><div class=phosphor>
+<div class=screenLabel>RELAY / SIMULAÇÃO <span id=signalStatus></span></div>
+<div class=avatar><canvas id=botScreen width=180 height=148 aria-hidden=true></canvas></div>
+<div id=response aria-live=polite></div></div></div>
+<div class=monitorBase><img src="/favicon.svg" alt="">Relay<div></div><i></i></div></div>
+<div class=safety><button id=permission role=switch aria-checked=false aria-label="Permitir agendamento"><span></span></button>Permitir agendamento <small id=scope>Desativado</small></div>
+</div>
+<p class=note>Prévia interativa com dados de exemplo. Nenhum agente conectado ou e-mail enviado.</p>
+</section>
+<section id=start><h2>Comece com o que já lançou.</h2>
+<div class=launch><div class=walk>
+<button aria-pressed=true><span>01</span><b>Conecte o GitHub</b><small>Escolha o repositório. A Relay recupera o histórico recente e prepara a primeira edição.</small></button>
+<button aria-pressed=false><span>02</span><b>Dê a sua cara</b><small>Verifique o domínio, escolha o tom e envie um teste para conferir o resultado.</small></button>
+<button aria-pressed=false><span>03</span><b>Escolha a hora</b><small>Adicione os inscritos, revise o texto e aprove o envio no dia e horário que escolher.</small></button>
+</div>
+<div class=stage data-step="0">
+<div class=scene aria-hidden=true>
+<div class=plinth><div class=plate></div><div class=plate></div><div class=plate><div class=socket></div></div></div>
+<div class="prop token"><img src="/lp/github.svg" alt=""></div>
+<div class="prop deck"><i></i><i></i><i>Aa</i></div>
+<div class="prop flip"><i>10</i><i>00</i></div>
+</div>
+<div class=stageBar><span id=caption aria-live=polite></span><button id=nextStep aria-label="Próximo passo">→</button></div>
+</div></div></section>
+<section class=block id=faq><div><h2>Perguntas <br>frequentes.</h2><div class=question aria-hidden=true><img src="/favicon.svg" alt="">?</div></div><div class=answers>
+<details name="questions"><summary>Quando posso ver o primeiro e-mail?</summary><p>Ao conectar o GitHub, a Relay usa o histórico recente do repositório para montar a primeira edição.</p></details>
+<details name="questions"><summary>Posso editar o texto antes de enviar?</summary><p>Sim. Você pode ajustar cada linha, revisar o remetente e aprovar o agendamento. Nada sai sem a sua aprovação.</p></details>
+<details name="questions"><summary>Quem aparece como remetente?</summary><p>O e-mail sai do seu domínio, verificado por DNS, com seu logo, suas cores e sua assinatura.</p></details>
+<details name="questions"><summary>Como consigo acesso?</summary><p>Entre na lista com seu e-mail de trabalho no site da Relay. Você receberá o convite por lá.</p></details>
+<details name="questions"><summary>O que acontece se só houver manutenção?</summary><p>A Relay filtra o trabalho interno. Se a edição não atingir o mínimo de novidades definido, as mudanças aguardam a próxima edição.</p></details>
+<details name="questions"><summary>Já posso conectar meu agente à Relay?</summary><p>Ainda não. O MCP da Relay está em desenvolvimento. Por enquanto, você pode <a href="#mcp"><u>testar o simulador</u></a> para ver como funcionariam a revisão e o agendamento com sua autorização.</p></details></div></section>
+<footer><div class=closing><div><h2>Você lança.<br>A Relay conta<span>.</span></h2><p>Entre na lista para receber o convite de acesso antecipado.</p></div><form class="join" data-source="closing" method="post" action="/join"><div><input type="email" autocomplete="email" placeholder="Seu e-mail de trabalho" aria-label="Seu e-mail de trabalho" name=email maxlength="254" required><button>Entrar na lista →</button></div><output aria-live="polite"></output></form></div>
+<div class=land><canvas id=valley aria-hidden=true></canvas><img src="/favicon.svg" alt=""></div><div class=base><a class=logo href="#"><img src="/favicon.svg" alt="">Relay</a><div><a href="#produto">Editor</a><a href="#mcp">MCP <small class=soon>Em breve</small></a><a href="#faq">FAQ</a><a href="/privacidade">Privacidade</a></div><a href="#">Topo ↑</a></div></footer>
+<dialog><button id=closeBtn aria-label=Fechar>×</button><div id=modal></div></dialog><script src="/lp/app.js"></script><script src="/lp/story.js"></script><script src="/lp/orbit.js"></script><script src="/lp/motion.js"></script><script src="/lp/edition.js"></script><script src="/lp/landscape.js"></script><script src="/lp/studio.js"></script><script src="/lp/signal.js"></script><script src="/lp/transitions.js"></script></html>

@@ -1,0 +1,19 @@
+body>section,body>.lead,body>footer,body>main{border-color:transparent!important}
+body>main{background:#080809}
+#orbit{mask-image:linear-gradient(to bottom,black 78%,transparent 100%)}
+body>section,.lead,.integrations,footer{position:relative}
+.joinery{display:block;position:absolute;pointer-events:none;left:50%;translate:-50% -50%;width:min(1100px,94vw);height:120px;top:0;z-index:0}
+#marca>.joinery{top:-32px}
+footer>.joinery{translate:-50% 0;height:80px}
+footer{background:#080809}
+@media(max-width:740px){
+ .joinery{height:72px}
+ #marca>.joinery{top:-10px}
+ footer>.joinery{height:54px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-part{opacity:var(--light,1);translate:var(--dx,0px) var(--dy,0px);scale:var(--zoom,1);rotate:var(--tiltIn,0deg)}
+ .scroll-part:focus-within{opacity:1}
+ .desk #produto{transform:none}
+ .stage .plinth{transform:translateY(76px) rotateX(62deg) rotateZ(calc(45deg + var(--tilt,0deg) + var(--travel,0)*35deg))}
+}
