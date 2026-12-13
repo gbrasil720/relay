@@ -109,9 +109,11 @@
       "name": "@relay/auth",
       "dependencies": {
         "@relay/db": "workspace:*",
+        "@relay/email": "workspace:*",
         "@relay/env": "workspace:*",
         "better-auth": "catalog:",
         "dotenv": "catalog:",
+        "drizzle-orm": "^0.45.2",
         "zod": "catalog:",
       },
       "devDependencies": {
