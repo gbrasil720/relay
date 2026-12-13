@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import SignInForm from "@/components/sign-in-form";
 
+// Sign-in lives on the static /entrar page; this keeps old links working.
 export const Route = createFileRoute("/login")({
-  component: SignInForm,
+  beforeLoad: () => {
+    window.location.replace(`/entrar${window.location.search}`);
+  },
 });

@@ -3,7 +3,6 @@ import {
   Link,
   Outlet,
   useLocation,
-  useNavigate,
 } from "@tanstack/react-router";
 import { type ReactNode, useRef } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -71,7 +70,6 @@ export function useAdminSubtitle() {
 }
 
 export function AdminShell() {
-  const navigate = useNavigate();
   const pathname = useLocation({ select: (l) => l.pathname });
   const firstPath = useRef(pathname);
   const navigated = useRef(false);
@@ -84,7 +82,7 @@ export function AdminShell() {
 
   function signOut() {
     authClient.signOut({
-      fetchOptions: { onSuccess: () => navigate({ to: "/login" }) },
+      fetchOptions: { onSuccess: () => window.location.assign("/entrar") },
     });
   }
 
