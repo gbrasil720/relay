@@ -12,6 +12,13 @@ const STATIC_PAGES = {
   "/convite": "/lp/acesso",
 };
 
+function rewriteStaticPages(req: { url?: string }, _res: unknown, next: () => void) {
+  const [path, query = ""] = (req.url ?? "").split("?");
+  const page = STATIC_PAGES[path as keyof typeof STATIC_PAGES];
+  if (page) req.url = `${page}.html${query && `?${query}`}`;
+  next();
+}
+
 export default defineConfig({
   server: {
     port: 3001,
@@ -35,12 +42,10 @@ export default defineConfig({
       // Mirrors the worker: the static pages in lp/ are served outside the SPA.
       name: "landing",
       configureServer(server) {
-        server.middlewares.use((req, _res, next) => {
-          const [path, query = ""] = (req.url ?? "").split("?");
-          const page = STATIC_PAGES[path as keyof typeof STATIC_PAGES];
-          if (page) req.url = `${page}.html${query && `?${query}`}`;
-          next();
-        });
+        server.middlewares.use(rewriteStaticPages);
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use(rewriteStaticPages);
       },
     },
     tailwindcss(),
