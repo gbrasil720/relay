@@ -16,7 +16,7 @@ tools.forEach((b,i)=>{
  b.append(cap)
 
 })
-let current=0,auto=!reduced.matches,interval
+let current=0,paused=false,auto=!reduced.matches,interval
 function choose(i){
  current=i;document.querySelector('.dock').style.setProperty('--key',i);tools.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
  toolInfo.textContent=tips[i]
@@ -28,8 +28,8 @@ function cycleTools(){
  cycle.setAttribute('aria-label',auto?'Pausar destaques':'Reproduzir destaques')
  if(auto)interval=setInterval(()=>{if(document.hidden||document.querySelector('.dock').matches(':hover,:focus-within'))return;choose((current+1)%6)},3500)
 }
-tools.forEach((b,i)=>{b.onclick=()=>{auto=false;cycleTools();choose(i)};b.onpointerenter=e=>{if(e.pointerType==='mouse')choose(i)}})
-cycle.onclick=()=>{auto=!auto;cycleTools()};choose(0);cycleTools()
+tools.forEach((b,i)=>{b.onclick=()=>{paused=true;auto=false;cycleTools();choose(i)};b.onpointerenter=e=>{if(e.pointerType==='mouse')choose(i)}})
+cycle.onclick=()=>{auto=!auto;paused=!auto;cycleTools()};choose(0);cycleTools()
 const details=all('details')
 details[0].open=true
 details.forEach(d=>d.ontoggle=()=>{if(d.open&&!reduced.matches)d.querySelector('p').animate([{opacity:0,transform:'translateY(-7px)'},{opacity:1,transform:'none'}],320)})
@@ -37,5 +37,5 @@ const watch=new IntersectionObserver(entries=>entries.forEach(({target,isInterse
  target.classList.toggle('shown',isIntersecting)
 }))
 watch.observe(document.querySelector('.timeline'))
-reduced.addEventListener('change',()=>{auto=!reduced.matches;cycleTools()})
+reduced.addEventListener('change',()=>{auto=!reduced.matches&&!paused;cycleTools()})
 })()
